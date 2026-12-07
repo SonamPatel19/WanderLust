@@ -52,7 +52,10 @@ module.exports.renderEditForm=async (req, res) => {
         req.flash("error","Listing you requested for does not exist!");
          return res.redirect("/listings");
     }
-    res.render("listings/edit.ejs", { listing });
+
+     let originalImageUrl= listing.image.url;
+     originalImageUrl=originalImageUrl.replace("/upload","/upload/w_250");
+    res.render("listings/edit.ejs", { listing,originalImageUrl });
 };
 
 module.exports.updateListing = async (req, res) => {

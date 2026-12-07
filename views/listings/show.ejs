@@ -31,9 +31,9 @@
   <% } %>
  
   
-  <div class="col-8 offset-3">
-    <hr>
+  <div class="col-8 offset-3 mb-3">
     <% if(currUser) {%>
+      <hr/>
     <h4>Leave a Review</h4>
     <form action="/listings/<%= listing._id %>/reviews" method="POST" novalidate class="needs-validation">
   
@@ -64,8 +64,9 @@
     <hr/>
     <% } %>
     
-    <P><b>All Reviews</b></P>
+    <% if(listing.reviews.length >0) { %>
      <div class="row">
+      <P><b>All Reviews</b></P>
       <% for(review of listing.reviews){ %>
         <div class="card col-5 ms-3 mb-3">
           <div class="card-body">
@@ -78,7 +79,24 @@
             <button class="btn  btn-sm btn-dark">Delete</button>
           </form>
         </div>
+     </div>
         <% } %>
         </div>
+        <% } %>
+        </div>
+        <div class="col-6 offset-3 mb-3">
+          <h3>Where you'll be</h3>
+          <div id="map"></div>
   </div>
 </div>
+
+<script>
+  let mapToken="<%= process.env.MAP_TOKEN %>";
+  mapboxgl.accessToken = mapToken;
+    const map = new mapboxgl.Map({
+        container: 'map', // container ID
+        center: [-71.06776, 42.35816], // starting position [lng, lat]. Note that lat must be set between -90 and 90
+        zoom: 9 // starting zoom
+    });
+</script>
+
