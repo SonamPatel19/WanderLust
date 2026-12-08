@@ -48,9 +48,9 @@ const sessionOptions={
     }
 };
  // Home Route
-  app.get("/", (req, res) => {
-    res.send("<h1>You are home in home page</h1>");
-   });
+//   app.get("/", (req, res) => {
+//     res.send("<h1>You are home in home page</h1>");
+//    });
 
    app.use(session(sessionOptions));
    app.use(flash());

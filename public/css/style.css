@@ -118,3 +118,91 @@ body {
     padding-left: 0;
     padding-right: 0;
 }
+
+/*Map*/
+ #map{
+    height:400px;
+    width:80vh;
+ }
+
+ 
+    #filters {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        width: 100%;
+    }
+
+    .filter-list {
+        display: flex;
+        align-items: center;
+        flex: 1;
+        min-width: 0;
+        gap: 2rem;
+        overflow-x: auto;
+        scrollbar-width: none;
+    }
+
+    .filter-list::-webkit-scrollbar {
+        display: none;
+    }
+
+    .filter {
+        text-align: center;
+        margin-top: 2rem;
+        margin-right: 0;
+        opacity: 0.7;
+        flex-shrink: 0;
+        white-space: nowrap;
+    }
+
+    .filter:hover {
+        opacity: 1;
+        cursor: pointer;
+    }
+
+    .filter p {
+        font-size: 0.8rem;
+    }
+
+    .tax-toggle {
+        border: 1px solid black;
+        border-radius: 1rem;
+        height: 3.25rem;
+        padding:  1rem;
+        display: flex;
+        align-items: center;
+        flex-shrink: 0;
+        white-space: nowrap;
+        margin-left: 5rem;
+    }
+
+    /* Mobile Responsive Design */
+
+    @media (max-width: 768px) {
+        #filters {
+            flex-direction: column;
+            align-items: stretch;
+            gap: 0.5rem;
+        }
+
+        .filter-list {
+            width: 100%;
+            gap: 1.5rem;
+        }
+
+        .filter {
+            margin-top: 1rem;
+        }
+
+        .tax-toggle {
+            width: 100%;
+            justify-content: center;
+            margin-left: 0;
+            font-size: 0.85rem;
+        }
+    }
+
+    .tax-info{
+        display:none;
+    }
